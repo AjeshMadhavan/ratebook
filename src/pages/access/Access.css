@@ -1,0 +1,29 @@
+.access {
+  width: min(92%, 410px);
+  margin: 10vh auto;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: white;
+}
+.access .line {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--nav);
+}
+.access .line button {
+  margin-left: auto;
+}
+.access label,
+.access .primary {
+  display: block;
+  margin-top: 20px;
+  width: 100%;
+}
+.access input {
+  margin-top: 6px;
+}
+.access [role="alert"] {
+  color: #953421;
+  margin: 15px 0;
+}

@@ -1,0 +1,38 @@
+.product-list tbody tr.skeleton {
+  cursor: default;
+}
+.skeleton div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.skeleton span,
+.skeleton i {
+  display: block;
+  border-radius: 6px;
+  background: #e5e7f4;
+  animation: row-pulse 1.15s ease-in-out infinite alternate;
+}
+.skeleton span {
+  width: min(70%, 120px);
+  height: 14px;
+}
+.skeleton i {
+  width: 38px;
+  height: 38px;
+  flex: none;
+}
+.skeleton:nth-child(even) span {
+  width: min(50%, 95px);
+}
+@keyframes row-pulse {
+  to {
+    opacity: 0.45;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skeleton span,
+  .skeleton i {
+    animation: none;
+  }
+}

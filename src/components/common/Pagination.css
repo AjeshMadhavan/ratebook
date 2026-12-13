@@ -1,0 +1,32 @@
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 24px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  flex-wrap: wrap;
+}
+.pagination button {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: white;
+  width: 44px;
+  height: 44px;
+  justify-content: center;
+  color: var(--accent);
+}
+.pagination button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+@media (max-width: 780px) {
+  .pagination {
+    padding: 10px 14px;
+    font-size: 12px;
+  }
+  .pagination .line {
+    gap: 5px;
+  }
+}

@@ -1,0 +1,31 @@
+.today {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.heading {
+  margin: 38px 0 26px;
+}
+.heading h1 {
+  margin: 0;
+  letter-spacing: -1.2px;
+  font-size: 32px;
+}
+@media (max-width: 780px) {
+  .heading {
+    margin: 22px 0;
+    flex-wrap: wrap;
+  }
+  .heading h1 {
+    font-size: 26px;
+  }
+  .today {
+    display: none;
+  }
+  .heading .primary {
+    width: 100%;
+    justify-content: center;
+  }
+}

@@ -1,0 +1,25 @@
+.product-details article {
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+  padding: 14px 0;
+}
+.product-details article span {
+  float: right;
+  font-size: 13px;
+}
+.product-details article small {
+  display: block;
+  margin-top: 5px;
+}
+@media (max-width: 780px) {
+  .product-details article span {
+    float: none;
+    display: block;
+    margin-top: 4px;
+  }
+}
+.product-details h2 {
+  font-size: 26px;
+  color: var(--accent);
+  margin: 6px 0 3px;
+}

@@ -1,0 +1,161 @@
+.shop-header {
+  background: var(--nav);
+  color: white;
+}
+.shop-header .wrap,
+.shop-header nav,
+.shop-header b,
+.shop-header aside {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.shop-header .wrap {
+  min-height: 74px;
+  gap: 6%;
+  column-gap: clamp(12px, 3vw, 42px);
+}
+.shop-header b {
+  font-size: 23px;
+  letter-spacing: -1px;
+}
+.shop-header b svg {
+  width: 32px;
+  height: 32px;
+  color: var(--highlight);
+}
+.shop-header aside {
+  margin-left: 0;
+  font-size: 14px;
+}
+.shop-header .avatar {
+  border-radius: 50%;
+  background: #dcd9ff;
+  color: var(--nav);
+  font-size: 13px;
+  font-weight: bold;
+  width: 34px;
+  height: 34px;
+}
+.shop-header nav button {
+  color: #dcdcf7;
+}
+.shop-header nav button:hover,
+.shop-header nav [data-state="on"] {
+  background: var(--nav-selected);
+  color: white;
+}
+.shop-header nav [data-state="on"] svg {
+  color: var(--highlight);
+}
+.shop-header .language {
+  margin-right: 6px;
+  border: 1px solid #ffffff60;
+  padding: 8px 12px;
+  min-height: 44px;
+}
+@media (max-width: 780px) {
+  .shop-header .wrap {
+    flex-wrap: wrap;
+    padding: 14px 0;
+    gap: 10px;
+  }
+  .shop-header nav {
+    order: 3;
+    width: 100%;
+    gap: 0;
+    justify-content: space-between;
+  }
+  .shop-header nav button {
+    padding: 10px 4px;
+    font-size: 13px;
+    flex: auto;
+    justify-content: center;
+    gap: 6px;
+  }
+}
+@media (max-width: 980px) {
+  .shop-header .wrap {
+    flex-wrap: wrap;
+    padding: 10px 0;
+  }
+  .shop-header aside {
+    display: none;
+  }
+  .shop-header nav {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+  }
+}
+@media (max-width: 480px) {
+  .shop-header:lang(ta) nav button {
+    font-size: 12px;
+  }
+}
+.shop-header aside {
+  max-width: 160px;
+  overflow-wrap: anywhere;
+}
+.shop-header .header-actions > button[aria-label] {
+  padding: 6px;
+  min-height: 44px;
+  min-width: 44px;
+  justify-content: center;
+}
+@media (max-width: 1150px) {
+  .shop-header aside {
+    display: none;
+  }
+}
+@media (max-width: 480px) {
+  .shop-header .wrap {
+    column-gap: 3px;
+  }
+  .shop-header b {
+    font-size: 18px;
+    gap: 4px;
+  }
+  .shop-header .language {
+    padding: 6px;
+  }
+}
+
+@media (max-width: 400px) {
+  .shop-header .header-actions > button[aria-label] {
+    max-width: 54px;
+  }
+  .shop-header .language {
+    font-size: 12px;
+  }
+  .shop-header b svg {
+    width: 22px;
+    height: 22px;
+  }
+  .shop-header .wrap {
+    row-gap: 8px;
+  }
+}
+.header-actions {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+  gap: 6px;
+}
+.header-actions aside {
+  margin-left: 10px;
+  padding-left: 18px;
+  border-left: 1px solid #ffffff38;
+}
+.header-actions button:hover,
+.header-actions button:focus-visible {
+  background: #ffffff21;
+}
+@media (max-width: 480px) {
+  .header-actions {
+    gap: 3px;
+  }
+  .shop-header .language {
+    margin-right: 2px;
+  }
+}

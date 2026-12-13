@@ -1,0 +1,15 @@
+.search {
+  position: relative;
+  min-width: 160px;
+  flex: 1;
+}
+.search svg {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #777d97;
+}
+.search input {
+  padding-left: 42px;
+}

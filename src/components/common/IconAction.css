@@ -1,0 +1,27 @@
+.action-tip {
+  background: var(--nav);
+  color: white;
+  font-size: 13px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  z-index: 30;
+}
+.action-tip svg {
+  fill: var(--nav);
+}
+.touch-label {
+  display: none;
+}
+@media (hover: none), (max-width: 780px) {
+  .shop-header .header-actions > button[aria-label] {
+    flex-direction: column;
+    gap: 3px;
+    padding: 3px 2px;
+  }
+  .touch-label {
+    display: block;
+    font-size: 10px;
+    max-width: 66px;
+    overflow-wrap: anywhere;
+  }
+}

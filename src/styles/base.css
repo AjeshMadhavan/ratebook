@@ -1,0 +1,125 @@
+:root {
+  --ink: #20243d;
+  --muted: #606780;
+  --accent: #5045bf;
+  --accent-hover: #3e359e;
+  --nav: #252452;
+  --nav-selected: #423f83;
+  --highlight: #c4c0ff;
+  --line: #e6e7f1;
+  --border: #d6d8e7;
+  --tint: #eeedff;
+  --canvas: #f6f7fc;
+  --soft: #f6f6fd;
+}
+:focus-visible {
+  outline: 3px solid #938ae8;
+  outline-offset: 2px;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  font:
+    15px system-ui,
+    sans-serif;
+  color: var(--ink);
+  background: var(--canvas);
+}
+.wrap {
+  width: min(1120px, 92%);
+  margin: auto;
+}
+button,
+.line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+.avatar,
+.product-icon {
+  font-style: normal;
+  display: grid;
+  place-items: center;
+  background: var(--tint);
+  border-radius: 10px;
+  width: 39px;
+  height: 39px;
+  flex: none;
+  font-size: 23px;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 11px 15px;
+  font-size: 14px;
+}
+button,
+select {
+  cursor: pointer;
+}
+button {
+  font-weight: 600;
+  background: none;
+  border: none;
+}
+.line {
+  justify-content: space-between;
+}
+h2,
+p {
+  margin: 0;
+}
+p,
+small {
+  color: var(--muted);
+}
+p {
+  margin-top: 6px;
+}
+input,
+select {
+  width: 100%;
+  height: 44px;
+}
+strong {
+  color: var(--ink);
+  font-size: 16px;
+}
+h2 {
+  overflow-wrap: anywhere;
+}
+.primary {
+  background: var(--accent);
+  color: white;
+}
+.primary:hover {
+  background: var(--accent-hover);
+}
+h3 {
+  margin: 20px 0 0;
+}
+@media (max-width: 780px) {
+  strong {
+    font-size: 14px;
+  }
+  button,
+  input,
+  select {
+    min-height: 46px;
+  }
+  input,
+  select {
+    font-size: 16px;
+  }
+}

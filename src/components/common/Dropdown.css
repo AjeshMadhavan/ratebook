@@ -1,0 +1,72 @@
+.filter-trigger,
+.filter-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  font-weight: 400;
+  font-size: 14px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.filter-trigger,
+.filter-menu {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: white;
+}
+.filter-menu {
+  width: var(--radix-select-trigger-width);
+  max-height: var(--radix-select-content-available-height);
+  overflow: hidden;
+  box-shadow: 0 6px 20px #23245320;
+}
+.filter-option[data-state="checked"] {
+  color: var(--accent);
+  font-weight: 600;
+}
+.filter-option[data-highlighted] {
+  background: var(--tint);
+  outline: 0;
+}
+.filter-option span:first-child {
+  overflow-wrap: anywhere;
+}
+.filter-option svg {
+  display: block;
+}
+.filter-trigger span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@media (max-width: 780px) {
+  .filter-trigger,
+  .filter-option {
+    min-height: 46px;
+  }
+}
+.filter-menu {
+  z-index: 20;
+  max-height: min(340px, var(--radix-select-content-available-height));
+}
+.filter-trigger {
+  width: 100%;
+  min-width: 0;
+}
+.filter-trigger[data-placeholder] {
+  color: var(--muted);
+}
+.filter-trigger span {
+  text-align: left;
+}
+.scroll-up,
+.scroll-down {
+  display: grid;
+  place-items: center;
+  height: 24px;
+}
+.scroll-up svg {
+  transform: rotate(180deg);
+}

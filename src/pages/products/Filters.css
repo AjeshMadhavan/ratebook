@@ -1,0 +1,45 @@
+.filters {
+  flex-wrap: wrap;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 21px 24px;
+}
+.filters .filter-trigger {
+  width: 19%;
+  min-width: 145px;
+}
+@media (max-width: 780px) {
+  .filters {
+    flex-wrap: wrap;
+    padding: 14px;
+    gap: 10px;
+  }
+  .search {
+    flex-basis: 100%;
+  }
+  .filters .filter-trigger {
+    flex: 1;
+    min-width: 0;
+    padding: 8px 12px;
+  }
+}
+@media (max-width: 480px) {
+  .filters:lang(ta) .filter-trigger {
+    flex-basis: 100%;
+  }
+}
+.archive-filter {
+  color: var(--accent);
+  border: 1px solid var(--border);
+  min-height: 44px;
+  justify-content: center;
+}
+.archive-filter[aria-pressed="true"] {
+  background: var(--tint);
+}
+@media (max-width: 780px) {
+  .archive-filter {
+    flex-basis: 100%;
+  }
+}

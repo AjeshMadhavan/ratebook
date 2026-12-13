@@ -1,0 +1,194 @@
+.product-editor footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: flex-end;
+}
+.product-editor label {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  margin-top: 5px;
+}
+.product-editor label input,
+.product-editor label select {
+  margin-top: 6px;
+  font-weight: 400;
+}
+.product-editor .pair {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 15px;
+}
+.product-editor p,
+.product-editor footer {
+  margin: 20px 0 0;
+}
+.product-editor p {
+  font-size: 13px;
+}
+.product-editor .pair label {
+  min-width: 0;
+}
+@media (max-width: 780px) {
+  .product-editor label input,
+  .product-editor label select {
+    font-size: 16px;
+  }
+  .product-editor footer {
+    position: sticky;
+    bottom: -20px;
+    background: white;
+    border-top: 1px solid var(--line);
+    padding: 12px 0 max(20px, env(safe-area-inset-bottom));
+  }
+  .product-editor footer button {
+    justify-content: center;
+    flex: auto;
+  }
+  .product-editor .pair {
+    gap: 10px;
+  }
+  .product-editor .pair label {
+    font-size: 13px;
+  }
+}
+.product-editor .conflict {
+  margin: 14px 0;
+  padding: 12px;
+  background: #fff5dc;
+  border-radius: 8px;
+  color: #704412;
+  font-size: 14px;
+}
+.product-editor .conflict button {
+  text-decoration: underline;
+  padding: 8px 0;
+}
+.product-editor fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.product-editor .pair {
+  align-items: start;
+}
+.product-editor .pair > * {
+  min-width: 0;
+}
+.product-editor .filter-trigger {
+  margin-top: 6px;
+}
+.product-editor details {
+  margin-top: 6px;
+  border-block: 1px solid var(--line);
+  padding: 4px 0;
+}
+.product-editor details[open] {
+  padding-bottom: 14px;
+}
+.product-editor summary {
+  cursor: pointer;
+  padding: 12px 0;
+  font-weight: 600;
+}
+.product-editor [aria-invalid="true"] {
+  border: 1px solid #bd3232;
+  background: #fffafa;
+}
+.product-editor .field-error[aria-hidden="true"] {
+  visibility: hidden;
+}
+.product-editor .field-error {
+  display: block;
+  color: #a82424;
+  font-size: 12px;
+  line-height: 1.5;
+  margin-top: 2px;
+}
+.product-editor input,
+.product-editor .filter-trigger {
+  scroll-margin: 100px 0;
+}
+.product-editor footer button:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+.product-editor .spinner {
+  animation: rotate-loader 0.8s linear infinite;
+}
+@keyframes rotate-loader {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (max-width: 480px) {
+  .product-editor .pair {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .product-editor .pair > label,
+  .product-editor .unit-field > label:first-child {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .product-editor .pair > label input {
+    margin-top: 6px;
+  }
+  .product-editor:lang(ta) .pair {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+
+.product-editor .pair > label,
+.product-editor .unit-field > label:first-child {
+  line-height: 20px;
+}
+@media (max-width: 380px) {
+  .product-editor .pair {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+}
+.product-editor .pair .filter-trigger {
+  height: 44px;
+}
+
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 381px) {
+    .product-editor .pair {
+      grid-template-rows: auto auto auto;
+      row-gap: 0;
+    }
+    .product-editor .pair > label,
+    .product-editor .unit-field {
+      display: grid;
+      grid-template-rows: subgrid;
+      grid-row: 1 / 4;
+    }
+    .product-editor .unit-field > label:first-child {
+      align-self: end;
+    }
+    .product-editor .pair > label {
+      align-items: end;
+    }
+    .product-editor .pair input,
+    .product-editor .pair .filter-trigger {
+      align-self: start;
+    }
+    .product-editor .pair .field-error {
+      align-self: start;
+    }
+  }
+  @media (min-width: 381px) and (max-width: 480px) {
+    .product-editor:lang(ta) .pair {
+      display: block;
+    }
+    .product-editor:lang(ta) .pair > label,
+    .product-editor:lang(ta) .unit-field {
+      display: block;
+    }
+  }
+}

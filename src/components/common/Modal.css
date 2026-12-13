@@ -1,0 +1,62 @@
+.modal {
+  font:
+    15px system-ui,
+    sans-serif;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: auto;
+  background: white;
+  box-shadow: 0 3px 10px #24245408;
+  width: min(545px, 94%);
+  padding: 26px;
+  margin: auto;
+  height: fit-content;
+  max-height: 92dvh;
+  overscroll-behavior: contain;
+}
+.overlay {
+  background: #14153080;
+}
+.overlay,
+.modal {
+  position: fixed;
+  inset: 0;
+}
+.modal-title {
+  position: sticky;
+  top: -26px;
+  background: white;
+  padding: 12px 0;
+  z-index: 1;
+}
+.modal-title button {
+  min-width: 44px;
+  min-height: 44px;
+}
+@media (max-width: 780px) {
+  .modal {
+    padding: 0 16px 20px;
+    width: 100%;
+    height: 100dvh;
+    max-height: 100dvh;
+    border: none;
+    border-radius: 0;
+  }
+  .modal-title {
+    top: 0;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 12px;
+  }
+  .modal-title h2 {
+    font-size: 20px;
+  }
+}
+.modal-heading {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.modal-heading p {
+  margin: 3px 0 0;
+  font-size: 14px;
+}
