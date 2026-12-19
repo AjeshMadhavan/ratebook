@@ -1,5 +1,5 @@
 .shop-header {
-  background: var(--nav);
+  background: linear-gradient(115deg, var(--nav), var(--nav-end));
   color: white;
 }
 .shop-header .wrap,
@@ -30,7 +30,7 @@
 }
 .shop-header .avatar {
   border-radius: 50%;
-  background: #dcd9ff;
+  background: var(--highlight);
   color: var(--nav);
   font-size: 13px;
   font-weight: bold;
@@ -40,10 +40,16 @@
 .shop-header nav button {
   color: #dcdcf7;
 }
-.shop-header nav button:hover,
-.shop-header nav [data-state="on"] {
-  background: var(--nav-selected);
+.shop-header nav button:hover {
+  background: #ffffff1c;
   color: white;
+}
+.shop-header nav button[data-state="on"] {
+  background: #ffffff30;
+  color: white;
+  box-shadow:
+    inset 0 -3px 0 var(--highlight),
+    inset 0 0 0 1px #ffffff50;
 }
 .shop-header nav [data-state="on"] svg {
   color: var(--highlight);
@@ -147,8 +153,8 @@
   padding-left: 18px;
   border-left: 1px solid #ffffff38;
 }
-.header-actions button:hover,
-.header-actions button:focus-visible {
+.header-actions > button:hover,
+.header-actions > button:focus-visible {
   background: #ffffff21;
 }
 @media (max-width: 480px) {

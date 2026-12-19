@@ -24,11 +24,6 @@
     padding: 8px 12px;
   }
 }
-@media (max-width: 480px) {
-  .filters:lang(ta) .filter-trigger {
-    flex-basis: 100%;
-  }
-}
 .archive-filter {
   color: var(--accent);
   border: 1px solid var(--border);

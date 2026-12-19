@@ -5,6 +5,7 @@ import React from "react";
 import * as Toggle from "@radix-ui/react-toggle-group";
 import { LogOut, RefreshCw, ShoppingBasket, LayoutDashboard, Package } from "lucide-react";
 import { employee } from "../../data";
+import ThemePicker from "./ThemePicker";
 export default function Header({ staff, onRefresh, onLogout, manage, onNavigate }) {
   const { t, isTamil, toggle } = useLanguage();
   return (
@@ -39,6 +40,7 @@ export default function Header({ staff, onRefresh, onLogout, manage, onNavigate 
           >
             {t("switchLanguage")}
           </button>
+          <ThemePicker />
           {staff && (
             <>
               <IconAction

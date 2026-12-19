@@ -106,9 +106,16 @@
     width: 54%;
     padding-left: 12px;
   }
+  .product-list td:nth-child(3),
+  .product-list th:nth-child(3) {
+    width: 34%;
+  }
   .product-list td:last-child {
     padding: 0 6px 0 0;
-    width: 24px;
+    width: 36px;
+  }
+  .product-list th:last-child {
+    width: 36px;
   }
   .product-list td button {
     gap: 6px;
@@ -134,6 +141,11 @@
   .product-list th:nth-child(3) {
     text-align: right;
     padding-right: 8px;
+  }
+  .product-list th:nth-child(3) {
+    white-space: nowrap;
+    font-size: 10px;
+    letter-spacing: 0.5px;
   }
   .product-list td:nth-child(3) {
     font-size: 13px;
