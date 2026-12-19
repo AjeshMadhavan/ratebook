@@ -72,6 +72,7 @@
   "noAccess": "Ask the shop owner to activate your account.",
   "loginError": "Could not sign in. Check your email, password and connection.",
   "logoutError": "Could not sign out. Please retry.",
+  "ownerOnly": "Only the shop owner can make product changes.",
   "loadError": "Could not load shop data.",
   "conflict": "This product was updated after you opened it. Your changes were not saved. Loading the latest version will replace your draft.",
   "remoteSaveError": "Save could not be confirmed. Refresh before retrying.",

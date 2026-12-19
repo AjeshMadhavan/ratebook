@@ -6,7 +6,7 @@ import * as Toggle from "@radix-ui/react-toggle-group";
 import { LogOut, RefreshCw, ShoppingBasket, LayoutDashboard, Package } from "lucide-react";
 import { employee } from "../../data";
 import ThemePicker from "./ThemePicker";
-export default function Header({ staff, onRefresh, onLogout, manage, onNavigate }) {
+export default function Header({ staff, onRefresh, onLogout, manage, canManage = true, onNavigate }) {
   const { t, isTamil, toggle } = useLanguage();
   return (
     <header className="shop-header">
@@ -18,7 +18,7 @@ export default function Header({ staff, onRefresh, onLogout, manage, onNavigate 
         <Toggle.Root
           type="single"
           asChild
-          value={manage ? "manage" : "dashboard"}
+          value={manage && canManage ? "manage" : "dashboard"}
           onValueChange={(v) => v && onNavigate(v === "manage")}
         >
           <nav aria-label={t("views")}>
@@ -26,10 +26,12 @@ export default function Header({ staff, onRefresh, onLogout, manage, onNavigate 
               <LayoutDashboard />
               {t("dashboard")}
             </Toggle.Item>
-            <Toggle.Item value="manage">
-              <Package />
-              {t("manage")}
-            </Toggle.Item>
+            {canManage && (
+              <Toggle.Item value="manage">
+                <Package />
+                {t("manage")}
+              </Toggle.Item>
+            )}
           </nav>
         </Toggle.Root>
         <div className="header-actions">

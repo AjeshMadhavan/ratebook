@@ -14,6 +14,7 @@ import { signOut } from "../access/Access";
 import { readProduct } from "../../backend/catalog";
 export default function ProductsPage({ catalog }) {
   const { t, productName, categoryName } = useLanguage();
+  const canManage = !catalog || catalog.staff?.role === "owner";
   const { listing, units, filters, setFilters, save: saveRecord, categories, cacheProduct } = useProducts(catalog);
 
   const [saving, setSaving] = useState(false);
@@ -42,6 +43,10 @@ export default function ProductsPage({ catalog }) {
     }
   }
   async function save(fields) {
+    if (!canManage) {
+      alert(t("ownerOnly"));
+      return;
+    }
     if (saving) return;
     setSaving(true);
     try {
@@ -61,9 +66,11 @@ export default function ProductsPage({ catalog }) {
                   ? "categoryConflict"
                   : error.code === "PT404"
                     ? "missingProduct"
-                    : catalog
-                      ? "remoteSaveError"
-                      : "saveError"
+                    : error.code === "42501"
+                      ? "ownerOnly"
+                      : catalog
+                        ? "remoteSaveError"
+                        : "saveError"
           )
         );
       }
@@ -77,23 +84,26 @@ export default function ProductsPage({ catalog }) {
         staff={catalog?.staff}
         onRefresh={listing.refresh}
         onLogout={() => signOut().catch(() => alert(t("logoutError")))}
-        manage={manage}
+        manage={canManage && manage}
+        canManage={canManage}
         onNavigate={(value) => {
+          if (!canManage) return;
           setManage(value);
           reset();
         }}
       />
       <main className="wrap">
         <PageHeading
-          manage={manage}
+          manage={canManage && manage}
           disabled={!units.length}
           onAdd={() => setModal({ edit: true })}
         />
         <ProductList
           key={resetKey}
-          {...{ listing, units, categories, manage, filters, reset }}
+          {...{ listing, units, categories, filters, reset }}
+          manage={canManage && manage}
           onChange={setFilters}
-          onSelect={(product) => setModal({ product, edit: manage })}
+          onSelect={(product) => setModal({ product, edit: canManage && manage })}
         />
       </main>
       {modal && (
