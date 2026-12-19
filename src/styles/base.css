@@ -27,6 +27,9 @@ body {
   color: var(--ink);
   background: var(--canvas);
 }
+html:lang(ta) body {
+  font-family: "Noto Sans Tamil", system-ui, sans-serif;
+}
 .wrap {
   width: min(1120px, 92%);
   margin: auto;
