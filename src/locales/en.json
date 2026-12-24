@@ -55,7 +55,9 @@
   "box": "box",
   "piece": "piece",
   "title": "Ratebook | Grocery prices",
-  "switchLanguage": "தமிழ்",
+  "languageShort": "En",
+  "switchToEnglish": "Switch to English",
+  "switchToTamil": "Switch to Tamil",
   "quantity": "for {qty} {unit}",
   "range": "{first}–{last} of {total} products",
   "page": "{page} / {pages}",
@@ -102,5 +104,8 @@
   "newSellingUnit": "New selling unit",
   "advanced": "Advanced",
   "packet": "packet",
-  "clearFilters": "Clear filters"
+  "clearFilters": "Clear filters",
+  "additionalFilters": "Additional filters",
+  "filters": "Filters",
+  "noMatchingOptions": "No matching options"
 }

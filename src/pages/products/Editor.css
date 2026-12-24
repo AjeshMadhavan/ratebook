@@ -74,6 +74,9 @@
 .product-editor .pair {
   align-items: start;
 }
+.product-editor fieldset > .pair {
+  margin-top: 16px;
+}
 .product-editor .pair > * {
   min-width: 0;
 }

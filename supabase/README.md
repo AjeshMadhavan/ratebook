@@ -29,7 +29,7 @@ values ('REPLACE_WITH_AUTH_USER_UUID', 'Display name', 'owner');
 
 After applying migrations 001–006, run [reset_shop_data.sql](reset_shop_data.sql) once in the Supabase SQL Editor to remove all products and price history, remove custom categories and units, and restore the built-in options. It preserves Auth users and `shop_staff` roles, and aborts if there is no active owner.
 
-With both variables absent, development uses isolated local sample data. Production requires configuration. Sample records are never uploaded. The refresh button reloads product summaries with one latest price each. Details load the selected product’s history in descending ID order. In connected mode, `search_products` filters English and Tamil names, category ID, latest selling unit and active status in PostgreSQL. It returns five products per page by default and caps requests at 100. Category and unit choices are loaded separately. Local sample mode uses browser filtering.
+With both variables absent, development uses isolated local sample data. Production requires configuration. Sample records are never uploaded. The refresh button reloads product summaries with one latest price each. Details load the selected product’s history in descending ID order. In connected mode, `search_products` filters English and Tamil names, category ID, latest selling unit and active status in PostgreSQL. The app requests ten products per page and the RPC caps requests at 100. Category and unit choices are loaded separately. Local sample mode uses browser filtering. Table sorting applies to the rows currently loaded on the page.
 
 ## Categories and units
 

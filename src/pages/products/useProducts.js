@@ -4,8 +4,14 @@ import { localCategories, localCategory } from "../../categories";
 import { sampleUnits, includeUnits } from "./units";
 import { readOptions, readPage, writeProduct } from "../../backend/catalog";
 
-export const emptyFilters = { query: "", category: "", unit: "", archived: false, page: 1 };
-const size = 5;
+export const emptyFilters = {
+  query: "",
+  category: "",
+  unit: "",
+  archived: false,
+  page: 1,
+};
+const size = 10;
 
 function localPage(products, filters) {
   const needle = filters.query.trim().normalize().toLowerCase();

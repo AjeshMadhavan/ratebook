@@ -1,81 +1,111 @@
-import { unitLabel } from "./units";
-import TableSkeleton from "./TableSkeleton";
-import { demo } from "../../backend/client";
-import { getProductIcon } from "../../ui/productIcons";
-import "./ProductList.css";
-import { useLanguage } from "../../language";
-import React from "react";
+import React, { useMemo } from "react";
 import { ChevronRight, Package, Pencil, ListRestart } from "lucide-react";
 import { money } from "../../format";
-
+import { useLanguage } from "../../language";
+import { getProductIcon } from "../../ui/productIcons";
+import { demo } from "../../backend/client";
+import DataTable from "../../components/common/DataTable";
 import Pagination from "../../components/common/Pagination";
 import Filters from "./Filters";
-function ProductRow({ product, manage, onSelect }) {
-  const { t, productName, date, categoryName } = useLanguage();
-  const { category } = product;
-  const h = product.latest ?? product.history?.[0];
-  return (
-    <tr onClick={() => onSelect(product)}>
-      <td>
-        <button>
-          <i
-            className="product-icon"
-            aria-hidden="true"
-          >
-            {getProductIcon(product.id) || <Package />}
-          </i>
-          <span>
-            {productName(product)}
-            <small>{categoryName(category)}</small>
-          </span>
-        </button>
-      </td>
-      <td>
-        <span className="tag">{categoryName(category)}</span>
-      </td>
-      <td>
-        <strong>{money(product.current_selling_price)}</strong>
-        {h && "/" + unitLabel(h.unit, t)}
-        <small>{h ? date(h.date) : "—"}</small>
-      </td>
+import TableSkeleton from "./TableSkeleton";
+import { unitLabel } from "./units";
+import "./ProductList.css";
 
-      <td>{h ? date(h.date) : "—"}</td>
-      <td>{manage ? <Pencil /> : <ChevronRight />}</td>
-    </tr>
-  );
-}
-export default function ProductList({ listing, categories, manage, filters, units, onChange, onSelect, reset }) {
-  const { t } = useLanguage();
+export default function ProductList({
+  listing,
+  categories,
+  manage,
+  canViewDetails,
+  filters,
+  units,
+  onChange,
+  onSelect,
+  reset,
+}) {
+  const { t, productName, date, categoryName } = useLanguage();
   const { rows, total, pages, page, start, loading, failed, refresh } = listing;
+  const columns = useMemo(
+    () => [
+      {
+        id: "product",
+        accessorFn: (product) => productName(product),
+        header: t("product"),
+        cell: ({ row }) => {
+          const product = row.original;
+          return (
+            <div className="product-name">
+              <i
+                className="product-icon"
+                aria-hidden="true"
+              >
+                {getProductIcon(product.id) || <Package />}
+              </i>
+              <span>
+                {productName(product)}
+                <small>{categoryName(product.category)}</small>
+              </span>
+            </div>
+          );
+        },
+      },
+      {
+        id: "category",
+        accessorFn: (product) => categoryName(product.category),
+        header: t("category"),
+        cell: ({ getValue }) => <span className="tag">{getValue()}</span>,
+      },
+      {
+        id: "sellingRate",
+        accessorFn: (product) => Number(product.current_selling_price),
+        header: t("sellingRate"),
+        cell: ({ row }) => {
+          const product = row.original;
+          const latest = product.latest ?? product.history?.[0];
+          return (
+            <>
+              <strong>{money(product.current_selling_price)}</strong>
+              {latest && "/" + unitLabel(latest.unit, t)}
+              <small>{latest ? date(latest.date) : "—"}</small>
+            </>
+          );
+        },
+      },
+      {
+        id: "recordedOn",
+        accessorFn: (product) => {
+          const recordedAt = product.latest?.date ?? product.history?.[0]?.date;
+          return recordedAt == null ? null : new Date(recordedAt).getTime();
+        },
+        header: t("recordedOn"),
+        cell: ({ row }) => {
+          const product = row.original;
+          const latest = product.latest ?? product.history?.[0];
+          return latest ? date(latest.date) : "—";
+        },
+      },
+      {
+        id: "action",
+        enableSorting: false,
+        header: "",
+        cell: () => (manage ? <Pencil /> : canViewDetails ? <ChevronRight /> : null),
+      },
+    ],
+    [canViewDetails, categoryName, date, manage, productName, t]
+  );
+
   return (
     <section className="product-list">
       <Filters {...{ categories, filters, manage, units, onChange }} />
-      <table
-        aria-busy={loading}
-        aria-label={loading ? t("loading") : t("product")}
-      >
-        <thead>
-          <tr>
-            <th>{t("product")}</th>
-            <th>{t("category")}</th>
-            <th>{t("sellingRate")}</th>
-            <th>{t("recordedOn")}</th>
-            <th />
-          </tr>
-        </thead>
-        <tbody>
-          {loading ? (
-            <TableSkeleton />
-          ) : (
-            rows.map((product) => (
-              <ProductRow
-                key={product.id}
-                {...{ product, manage, onSelect }}
-              />
-            ))
-          )}
-        </tbody>
-      </table>
+      <DataTable
+        columns={columns}
+        data={rows}
+        initialSorting={[{ id: "recordedOn", desc: true }]}
+        getRowId={(product) => String(product.id)}
+        onRowClick={canViewDetails ? onSelect : undefined}
+        ariaBusy={loading}
+        ariaLabel={loading ? t("loading") : t("product")}
+        loadingContent={<TableSkeleton />}
+      />
       {!loading &&
         (failed ? (
           <button

@@ -15,6 +15,7 @@ import { readProduct } from "../../backend/catalog";
 export default function ProductsPage({ catalog }) {
   const { t, productName, categoryName } = useLanguage();
   const canManage = !catalog || catalog.staff?.role === "owner";
+  const canViewDetails = !catalog || catalog.staff?.role === "owner";
   const { listing, units, filters, setFilters, save: saveRecord, categories, cacheProduct } = useProducts(catalog);
 
   const [saving, setSaving] = useState(false);
@@ -100,10 +101,12 @@ export default function ProductsPage({ catalog }) {
         />
         <ProductList
           key={resetKey}
-          {...{ listing, units, categories, filters, reset }}
+          {...{ listing, units, categories, filters, reset, canViewDetails }}
           manage={canManage && manage}
           onChange={setFilters}
-          onSelect={(product) => setModal({ product, edit: canManage && manage })}
+          onSelect={(product) => {
+            if (canViewDetails) setModal({ product, edit: canManage && manage });
+          }}
         />
       </main>
       {modal && (

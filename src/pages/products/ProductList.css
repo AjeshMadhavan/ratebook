@@ -1,4 +1,4 @@
-.product-list tbody tr {
+.product-list tbody tr[data-clickable="true"] {
   cursor: pointer;
 }
 .product-list .bottom {
@@ -48,6 +48,18 @@
   padding-right: 22px;
   text-align: right;
 }
+.product-list td .product-name {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+  font-size: 15px;
+  color: var(--ink);
+}
+.product-list td .product-name span {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
 .product-list td button {
   padding: 0;
   gap: 14px;
@@ -58,11 +70,7 @@
 .product-list td small {
   display: none;
 }
-.product-list td button span {
-  overflow-wrap: anywhere;
-  min-width: 0;
-}
-.product-list tr:hover td {
+.product-list tr[data-clickable="true"]:hover td {
   background: var(--soft);
 }
 .product-list tr:nth-child(3n + 2) .product-icon {
@@ -117,7 +125,7 @@
   .product-list th:last-child {
     width: 36px;
   }
-  .product-list td button {
+  .product-list td .product-name {
     gap: 6px;
     font-size: 13px;
     width: 100%;
@@ -144,7 +152,7 @@
   }
   .product-list th:nth-child(3) {
     white-space: nowrap;
-    font-size: 10px;
+    font-size: 11px;
     letter-spacing: 0.5px;
   }
   .product-list td:nth-child(3) {

@@ -8,6 +8,7 @@ import { employee } from "../../data";
 import ThemePicker from "./ThemePicker";
 export default function Header({ staff, onRefresh, onLogout, manage, canManage = true, onNavigate }) {
   const { t, isTamil, toggle } = useLanguage();
+  const languageActionLabel = isTamil ? t("switchToEnglish") : t("switchToTamil");
   return (
     <header className="shop-header">
       <div className="wrap">
@@ -38,9 +39,11 @@ export default function Header({ staff, onRefresh, onLogout, manage, canManage =
           <button
             className="language"
             onClick={toggle}
-            lang={isTamil ? "en" : "ta"}
+            lang={isTamil ? "ta" : "en"}
+            aria-label={languageActionLabel}
+            title={languageActionLabel}
           >
-            {t("switchLanguage")}
+            {t("languageShort")}
           </button>
           <ThemePicker />
           {staff && (

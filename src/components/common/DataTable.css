@@ -1,0 +1,22 @@
+.common-data-table-sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 28px;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: inherit;
+  text-transform: inherit;
+  white-space: inherit;
+}
+.common-data-table-sort svg {
+  width: 14px;
+  height: 14px;
+  opacity: 0.72;
+}
+.common-data-table-sort:hover svg,
+.common-data-table-sort:focus-visible svg {
+  opacity: 1;
+}

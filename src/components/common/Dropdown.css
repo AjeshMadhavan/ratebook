@@ -46,10 +46,43 @@
   .filter-option {
     min-height: 46px;
   }
+  .filter-select__control {
+    min-height: 46px;
+  }
 }
 .filter-menu {
   z-index: 20;
   max-height: min(340px, var(--radix-select-content-available-height));
+}
+.filter-select {
+  width: 100%;
+}
+.filter-select__control {
+  min-height: 44px;
+  font-size: 14px;
+}
+.filter-select__value-container {
+  min-width: 0;
+  padding: 8px 12px;
+}
+.filter-select__input-container {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+.filter-select__input-container input {
+  width: auto;
+  height: auto;
+  min-height: 0;
+  padding: 0;
+  font-size: 16px;
+}
+.filter-select__clear-indicator,
+.filter-select__dropdown-indicator {
+  cursor: pointer;
+}
+.filter-select__menu-portal {
+  z-index: 10000;
 }
 .filter-trigger {
   width: 100%;

@@ -55,7 +55,9 @@
   "box": "பெட்டி",
   "piece": "எண்ணிக்கை",
   "title": "Ratebook | மளிகை விலைகள்",
-  "switchLanguage": "English",
+  "languageShort": "த",
+  "switchToEnglish": "ஆங்கிலத்திற்கு மாறவும்",
+  "switchToTamil": "தமிழுக்கு மாறவும்",
   "quantity": "· {qty} {unit}",
   "range": "{total} பொருட்களில் {first}–{last}",
   "page": "{page} / {pages}",
@@ -102,5 +104,8 @@
   "newSellingUnit": "புதிய விற்பனை அலகு",
   "advanced": "கூடுதல் அமைப்புகள்",
   "packet": "பொட்டலம்",
-  "clearFilters": "வடிகட்டிகளை நீக்கு"
+  "clearFilters": "வடிகட்டிகளை நீக்கு",
+  "additionalFilters": "கூடுதல் வடிகட்டிகள்",
+  "filters": "வடிகட்டிகள்",
+  "noMatchingOptions": "பொருந்தும் விருப்பங்கள் இல்லை"
 }

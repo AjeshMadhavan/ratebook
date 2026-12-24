@@ -59,7 +59,8 @@ function Login() {
 }
 
 export default function Access({ children }) {
-  const { t, toggle } = useLanguage();
+  const { t, isTamil, toggle } = useLanguage();
+  const languageActionLabel = isTamil ? t("switchToEnglish") : t("switchToTamil");
   const [user, setUser] = useState();
   const [catalog, setCatalog] = useState(null);
   const [failure, setFailure] = useState();
@@ -92,7 +93,15 @@ export default function Access({ children }) {
     <main className="access">
       <div className="line">
         <ShoppingBasket />
-        Ratebook<button onClick={toggle}>{t("switchLanguage")}</button>
+        Ratebook
+        <button
+          aria-label={languageActionLabel}
+          title={languageActionLabel}
+          lang={isTamil ? "ta" : "en"}
+          onClick={toggle}
+        >
+          {t("languageShort")}
+        </button>
       </div>
       {!client ? (
         <p role="alert">{t("configError")}</p>
